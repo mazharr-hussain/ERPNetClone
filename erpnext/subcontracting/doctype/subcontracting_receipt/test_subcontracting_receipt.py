@@ -1890,8 +1890,8 @@ class TestSubcontractingReceipt(ERPNextTestSuite):
 
 		self.assertRaises(BOMQuantityError, scr.submit)
 
-	@IntegrationTestCase.change_settings("Buying Settings", {"over_transfer_allowance": 20})
-	@IntegrationTestCase.change_settings("Stock Settings", {"over_delivery_receipt_allowance": 20})
+	@ERPNextTestSuite.change_settings("Buying Settings", {"over_transfer_allowance": 20})
+	@ERPNextTestSuite.change_settings("Stock Settings", {"over_delivery_receipt_allowance": 20})
 	def test_over_receipt(self):
 		from erpnext.controllers.subcontracting_controller import make_rm_stock_entry
 
