@@ -641,6 +641,7 @@ class TestStockEntry(ERPNextTestSuite):
 				doc = frappe.new_doc("Serial No")
 				doc.serial_no = serial_no
 				doc.item_code = "_Test Serialized Item"
+				doc.company = self.companies[0].name
 				doc.insert(ignore_permissions=True)
 
 		se = frappe.copy_doc(self.globalTestRecords["Stock Entry"][0])
@@ -2034,6 +2035,7 @@ class TestStockEntry(ERPNextTestSuite):
 				"abbr": "_TPC",
 				"default_currency": "INR",
 				"enable_perpetual_inventory": 0,
+				"country": "India",
 			}
 		).insert(ignore_permissions=True)
 
