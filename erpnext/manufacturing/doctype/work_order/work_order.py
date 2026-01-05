@@ -2395,6 +2395,7 @@ def query_sales_order(doctype, txt, searchfield, start, page_len, filters) -> li
 		fields=["name"],
 		filters=[
 			["Sales Order", "docstatus", "=", 1],
+			["Sales Order", "status", "!=", "Closed"],
 		],
 		or_filters=[
 			["Sales Order Item", "item_code", "=", filters.get("production_item")],

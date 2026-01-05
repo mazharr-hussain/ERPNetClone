@@ -1542,6 +1542,7 @@ def get_sales_orders(self):
 			& (so.status.notin(["Stopped", "Closed"]))
 			& (so.company == self.company)
 			& (so_item.qty > so_item.production_plan_qty)
+			& (so_item.is_closed == 0)
 		)
 	)
 
